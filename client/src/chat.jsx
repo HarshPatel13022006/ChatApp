@@ -79,9 +79,7 @@ export default function Chat() {
     }
   }, []);
 
-  // =========================================================
   // SOCKET.IO: ONE CONNECTION AND ONE SET OF LISTENERS PER USER
-  // =========================================================
 
   useEffect(() => {
     if (!me?._id) return;
