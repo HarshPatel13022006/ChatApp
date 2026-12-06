@@ -261,9 +261,7 @@ export default function Chat() {
     };
   }, [me]);
 
-  // =========================================================
   // LOAD CONVERSATION WHEN SELECTED USER CHANGES
-  // =========================================================
 
   useEffect(() => {
     if (!me?._id || !selectedUser?._id) {
