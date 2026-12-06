@@ -308,9 +308,7 @@ export default function Chat() {
     };
   }, [me, selectedUser]);
 
-  // =========================================================
   // REFRESH WHEN THE USER RETURNS TO THE BROWSER TAB
-  // =========================================================
 
   useEffect(() => {
     if (!me?._id) return;
@@ -359,9 +357,7 @@ export default function Chat() {
     };
   }, [me]);
 
-  // =========================================================
   // SIDEBAR RESIZING
-  // =========================================================
 
   const handleResizeStart = useCallback((e) => {
     e.preventDefault();
@@ -403,9 +399,7 @@ export default function Chat() {
     };
   }, []);
 
-  // =========================================================
   // CLEANUP TYPING TIMEOUT
-  // =========================================================
 
   useEffect(() => {
     return () => {
@@ -420,9 +414,7 @@ export default function Chat() {
     });
   }, [messages]);
 
-  // =========================================================
   // SELECT CONVERSATION
-  // =========================================================
 
   const handleSelectUser = (user) => {
     const previousUser = selectedUserRef.current;
@@ -453,9 +445,7 @@ export default function Chat() {
     }
   };
 
-  // =========================================================
   // TYPING INDICATOR
-  // =========================================================
 
   const handleTyping = (e) => {
     const value = e.target.value;
@@ -480,9 +470,7 @@ export default function Chat() {
     }, 1500);
   };
 
-  // =========================================================
   // SEND MESSAGE
-  // =========================================================
 
   const sendMessage = async () => {
     const messageText = text.trim();
@@ -530,9 +518,7 @@ export default function Chat() {
     }
   };
 
-  // =========================================================
   // DELETE MESSAGE FOR EVERYONE
-  // =========================================================
 
   const deleteForEveryone = async (messageId) => {
     if (!selectedUser) return;
@@ -563,9 +549,7 @@ export default function Chat() {
     }
   };
 
-  // =========================================================
   // DELETE MESSAGE FOR ME
-  // =========================================================
 
   const deleteForMe = async (messageId) => {
     try {
@@ -589,9 +573,7 @@ export default function Chat() {
     }
   };
 
-  // =========================================================
   // MESSAGE ACTIONS
-  // =========================================================
 
   const handleMessageClick = (e, message, isMe) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -606,9 +588,7 @@ export default function Chat() {
     });
   };
 
-  // =========================================================
   // CLEAR CHAT
-  // =========================================================
 
   const handleClearChat = async () => {
     if (!selectedUser) return;
@@ -633,9 +613,7 @@ export default function Chat() {
     }
   };
 
-  // =========================================================
   // REMOVE CONTACT
-  // =========================================================
 
   const handleRemoveUser = () => {
     setHeaderOptions(null);
@@ -681,17 +659,13 @@ export default function Chat() {
     }
   };
 
-  // =========================================================
   // LOADING
-  // =========================================================
 
   if (!me) {
     return <div className="chat-loading">Loading...</div>;
   }
 
-  // =========================================================
   // UI
-  // =========================================================
 
   return (
     <div className="chat-container">
