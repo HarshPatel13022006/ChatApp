@@ -14,3 +14,18 @@ The application allows users to chat with another user inside a chatbox.
   
   ## Messaging
   Users users can send and receive messages, users can also tap on message bubble and get options like copy message and delete message.
+
+# Technologies Used
+  ## FrontEnd
+  HTML, CSS, JavaScript, React.js
+
+  ## BackEnd
+  Node.js, Express.js, Mongoose
+
+  ## Database
+  MongoDB/NoSQL
+
+  ## Deployment
+  Frontend on Vercel
+  Backend on Render
+  Database on MongoDB Atlas
