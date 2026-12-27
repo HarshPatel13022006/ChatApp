@@ -26,6 +26,4 @@ The application allows users to chat with another user inside a chatbox.
   MongoDB/NoSQL
 
   ## Deployment
-  Frontend on Vercel
-  Backend on Render
-  Database on MongoDB Atlas
+  Frontend on Vercel, Backend on Render, Database on MongoDB Atlas
