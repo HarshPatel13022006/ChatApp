@@ -3,7 +3,7 @@ import { io } from "socket.io-client";
 
 const SERVER_URL = (
   process.env.REACT_APP_SERVER_URL ||
-  "http://localhost:5000"
+  "http://localhost:5001"
 ).replace(/\/$/, "");
 
 console.log("Socket server URL:", SERVER_URL);

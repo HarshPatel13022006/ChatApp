@@ -1,46 +1,139 @@
-/* ===== Page ===== */
+
+/* ===== Global ===== */
+* {
+  box-sizing: border-box;
+}
+
+/* ===== Page Layout ===== */
 .register-container {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
   background: #f0f2f5;
 }
 
-/* ===== Card ===== */
-.register-card {
-  background: white;
-  padding: 32px;
-  border-radius: 12px;
-  width: 360px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+/* ===== Left Branding Section ===== */
+.register-branding {
+  width: 55%;
+  background: linear-gradient(135deg, #6366f1, #4945c5);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
 }
 
+.register-branding-content {
+  width: 100%;
+  max-width: 520px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.register-branding-logo {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.register-branding-logo span {
+  color: #c4b5fd;
+}
+
+.register-branding-message h2 {
+  font-size: clamp(38px, 4vw, 54px);
+  line-height: 1.15;
+  margin: 0 0 22px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.register-branding-message p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 420px;
+  margin: 0;
+}
+
+.register-branding-footer {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== Right Registration Section ===== */
+.register-section {
+  width: 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: #f0f2f5;
+}
+
+/* ===== Registration Card ===== */
+.register-card {
+  background: white;
+  padding: 36px 32px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Title ===== */
 .register-title {
   text-align: center;
-  margin-bottom: 24px;
+  margin: 0 0 8px;
   color: #1a1a2e;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.register-subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  margin: 0 0 26px;
+}
+
+.register-create-acc {
+  margin-bottom: 8px;
+  text-align: center;
 }
 
 /* ===== Inputs ===== */
 .register-input {
+  display: block;
   width: 100%;
-  padding: 10px 14px;
-  margin: 8px 0;
+  padding: 12px 14px;
+  margin: 12px 0;
   border-radius: 8px;
   border: 1px solid #ddd;
   font-size: 14px;
-  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease;
 }
 
-/* Confirm password wrapper — needs relative positioning for the correct/incorrect */
+.register-input:focus {
+  border-color: #6366f1;
+}
+
+.register-input::placeholder {
+  color: #888;
+}
+
+/* ===== Confirm Password ===== */
 .register-confirm-wrapper {
   position: relative;
 }
 
 .register-confirm-input {
-  padding-right: 36px;
-  border-color: #ddd;
+  padding-right: 40px;
 }
 
 .register-confirm-input.match {
@@ -53,13 +146,22 @@
 
 .register-match-icon {
   position: absolute;
-  right: 12px;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 16px;
+  font-weight: 600;
 }
 
-/* ===== Hint text ===== */
+.register-confirm-input.match + .register-match-icon {
+  color: #22c55e;
+}
+
+.register-confirm-input.mismatch + .register-match-icon {
+  color: #ef4444;
+}
+
+/* ===== Password Hint ===== */
 .register-hint {
   font-size: 12px;
   margin: 4px 0 0 4px;
@@ -76,14 +178,16 @@
 /* ===== Button ===== */
 .register-button {
   width: 100%;
-  padding: 12px;
+  padding: 13px;
   margin-top: 12px;
   border: none;
   border-radius: 8px;
   font-size: 15px;
+  font-weight: 500;
   color: white;
-  background: #d1d5db;
-  cursor: not-allowed;
+  background: #6366f1;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .register-button.enabled {
@@ -91,17 +195,230 @@
   cursor: pointer;
 }
 
-/* ===== Error / link ===== */
-.register-error {
-  color: red;
-  font-size: 13px;
-  text-align: center;
-  margin-bottom: 8px;
+.register-button.enabled:hover {
+  background: #4f46e5;
 }
 
+/* ===== Error ===== */
+.register-error {
+  color: #dc2626;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* ===== Login Link ===== */
 .register-link {
   text-align: center;
-  margin-top: 16px;
+  margin-top: 20px;
   font-size: 13px;
   color: #666;
+}
+
+.register-link a {
+  color: #6366f1;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+
+.register-field {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.register-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.register-field .register-input {
+  width: 100%;
+  margin: 0;
+}
+
+.field-error {
+  color: #dc2626;
+  font-size: 11px;
+  margin: 5px 2px 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.register-input.input-error {
+  border: 1px solid #ef4444;
+}
+
+.register-input.input-error:focus {
+  border-color: #ef4444;
+  outline: none;
+}
+
+.password-requirements {
+  margin: 8px 2px 4px;
+}
+
+.password-requirements p {
+  font-size: 11px;
+  margin: 5px 0;
+  white-space: nowrap;
+}
+
+.password-requirements .valid {
+  color: #16a34a;
+}
+
+.password-requirements .invalid {
+  color: #dc2626;
+}
+
+.confirm-password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.register-match-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #16a34a;
+  font-size: 16px;
+}
+
+.register-match-icon.mismatch {
+  color: #dc2626;
+}
+
+.register-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin: 8px 0;
+  text-align: center;
+}
+
+.register-button {
+  width: 100%;
+  cursor: pointer;
+}
+
+.register-button.enabled {
+  opacity: 1;
+}
+
+.register-login-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  .register-branding {
+    display: none;
+  }
+
+  .register-section {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .register-card {
+    max-width: 420px;
+  }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 480px) {
+  .register-section {
+    padding: 18px;
+  }
+
+  .register-card {
+    max-width: 100%;
+    padding: 30px 22px;
+    border-radius: 12px;
+  }
+
+  .register-title {
+    font-size: 24px;
+  }
+
+  .register-subtitle {
+    font-size: 13px;
+  }
+
+  .register-input {
+    padding: 13px;
+    font-size: 16px;
+  }
+
+  .register-confirm-input {
+    padding-right: 40px;
+  }
+
+  .register-button {
+    padding: 13px;
+  }
+}
+
+
+/* ===== Form Field Wrapper ===== */
+.register-field {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.register-field > .register-input,
+.register-confirm-wrapper .register-input {
+  margin: 0;
+}
+
+/* ===== Field Validation Error ===== */
+.field-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin: 5px 2px 0;
+  text-align: left;
+}
+
+/* ===== Invalid Input Border ===== */
+.register-input.input-error {
+  border-color: #ef4444;
+}
+
+.register-input.input-error:focus {
+  border-color: #ef4444;
+}
+
+/* ===== Match Indicator Colors ===== */
+.register-match-icon {
+  color: #ef4444;
+}
+
+.register-confirm-input.match + .register-match-icon {
+  color: #22c55e;
+}
+
+.register-confirm-input.mismatch + .register-match-icon {
+  color: #ef4444;
+}
+
+
+/* ===== Very Small Screens ===== */
+@media (max-width: 360px) {
+  .register-section {
+    padding: 12px;
+  }
+
+  .register-card {
+    padding: 26px 18px;
+  }
 }
