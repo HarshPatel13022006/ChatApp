@@ -22,7 +22,7 @@ A messaging web application for one-to-one chat, search registered users, reques
   Node.js, Express.js, Mongoose
 
   ## Database
-  MongoDB/NoSQL
+  MongoDB
 
   ## Deployment
   Frontend on Vercel,
