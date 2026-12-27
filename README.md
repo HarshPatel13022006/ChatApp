@@ -1,5 +1,5 @@
 # ChatApp
-A messaging web application for one-to-one chat, search registered users, request users to invite, message in chatbox. The application allows users to chat with another user inside a chatbox.
+A web-based messaging application that enables users to discover and connect with other registered users, manage connection requests, and exchange messages through private one-to-one conversations.
 
 # Features added
   ## Search and Invite
@@ -22,15 +22,16 @@ A messaging web application for one-to-one chat, search registered users, reques
   Node.js, Express.js, Mongoose
 
   ## Database
-  MongoDB
+ MongoDB (NoSQL)
 
   ## Deployment
-  Frontend on Vercel,
-  Backend on Render,
-  Database on MongoDB Atlas
+  Frontend: Vercel
+  Backend: Render
+  Database: MongoDB Atlas
 
 # Live Demo
 Explore live - https://chatapp-coral-chi.vercel.app
 
   ## Demo user account
-  Username: user01, Password: user01
+  Username: user01
+  Password: user01
