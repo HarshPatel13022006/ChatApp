@@ -25,8 +25,8 @@ A messaging web application for one-to-one chat, search registered users, reques
   MongoDB/NoSQL
 
   ## Deployment
-  Frontend on Vercel
-  Backend on Render
+  Frontend on Vercel,
+  Backend on Render,
   Database on MongoDB Atlas
 
 # Live Demo
