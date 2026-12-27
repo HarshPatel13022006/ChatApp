@@ -3,14 +3,14 @@ A messaging web application for one-to-one chat, search registered users, reques
 The application allows users to chat with another user inside a chatbox.
 
 # Features
-## Search and Invite
-Users can search other registered users to send them invite request.
-
-## Inbox
-Users can see their received invitation request and can accept or reject the invitation, also sent invitation and status like pending and rejected.
-
-## Chatbox
-Messaging environment where users can text each other, users can also perform actions like removing user and clear chat using options on header and sidebar.
-
-## Messaging
-Users users can send and receive messages, users can also tap on message bubble and get options like copy message and delete message.
+  ## Search and Invite
+  Users can search other registered users to send them invite request.
+  
+  ## Inbox
+  Users can see their received invitation request and can accept or reject the invitation, also sent invitation and status like pending and rejected.
+  
+  ## Chatbox
+  Messaging environment where users can text each other, users can also perform actions like removing user and clear chat using options on header and sidebar.
+  
+  ## Messaging
+  Users users can send and receive messages, users can also tap on message bubble and get options like copy message and delete message.
