@@ -39,7 +39,11 @@ Explore live - https://chatapp-coral-chi.vercel.app
 
   ## Demo user account
   Username: user01
+  
   Password: user01
 
+  
+
   Username: user02
+  
   Password: user02
