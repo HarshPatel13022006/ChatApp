@@ -38,8 +38,6 @@ Note- The application was hosted with free web services, so [cold starts](https:
 Explore live - https://chatapp-coral-chi.vercel.app
 
   ## Demo user account
-  Username: user01,  
-  Password: user01
+  Username: user01, Password: user01
 
-  Username: user02,
-  Password: user02
+  Username: user02, Password: user02
