@@ -2,6 +2,7 @@ import { useState } from "react";
 import api from "./api";
 import { useNavigate, Link } from "react-router-dom";
 import "./register.css";
+import { toast } from "react-toastify";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -124,17 +125,21 @@ const Register = () => {
     }
 
     try {
-      await api.post("/api/auth/register", {
+      const res = await api.post("/api/auth/register", {
         username: form.username.trim(),
         password: form.password,
       });
 
-      navigate("/login");
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          "Registration failed. Please try again."
+      toast.success(
+        res.data?.message || "Registration successful!"
       );
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 800);
+    } catch (err) {
+      const message = err.response?.data?.message || "Registration failed. Please try again.";
+      toast.error(message);
     }
   };
 

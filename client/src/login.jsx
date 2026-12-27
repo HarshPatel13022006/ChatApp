@@ -3,6 +3,7 @@ import { useState } from "react";
 import api from "./api";
 import { Link, useNavigate } from "react-router-dom";
 import "./login.css";
+import { toast } from "react-toastify";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -104,6 +105,9 @@ const Login = () => {
 
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
+      toast.success(
+        res.data?.message || "Login successful!"
+      );
 
       // Connect socket
       if (window.socket) {
@@ -113,10 +117,7 @@ const Login = () => {
       navigate("/chat");
 
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Invalid credentials"
-      );
+      toast.error(err || 'Login failed');
     }
   };
 
