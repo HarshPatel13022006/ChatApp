@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 
 const Register = () => {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     username: "",
@@ -125,6 +126,7 @@ const Register = () => {
     }
 
     try {
+      setLoading(true);
       const res = await api.post("/api/auth/register", {
         username: form.username.trim(),
         password: form.password,
@@ -140,6 +142,8 @@ const Register = () => {
     } catch (err) {
       const message = err.response?.data?.message || "Registration failed. Please try again.";
       toast.error(message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -302,8 +306,16 @@ const Register = () => {
                   ? "enabled"
                   : ""
               }`}
+              disabled={loading}
             >
-              Register
+              {loading ? (
+                <>
+                  <span className="button-spinner"></span>
+                  Creating account...
+                </>
+              ) : (
+                "Register"
+              )}
             </button>
 
           </form>

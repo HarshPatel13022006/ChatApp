@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 
 const Login = () => {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     username: "",
@@ -98,6 +99,7 @@ const Login = () => {
     }
 
     try {
+      setLoading(true);
       const res = await api.post("/api/auth/login", {
         username: form.username.trim(),
         password: form.password,
@@ -118,6 +120,8 @@ const Login = () => {
 
     } catch (err) {
       toast.error(err || 'Login failed');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -233,15 +237,21 @@ const Login = () => {
             )}
 
             {/* Login Button */}
-            <button
+            <button 
               type="submit"
               className={`login-button ${
-                form.username.trim() && passwordValid
-                  ? "enabled"
-                  : ""
+                form.username.trim() && passwordValid ? "enabled" : ""
               }`}
+              disabled={loading}
             >
-              Login
+              {loading ? (
+                <>
+                  <span className="button-spinner"></span>
+                  Logging in...
+                </>
+              ) : (
+                "Login"
+              )}
             </button>
 
           </form>
