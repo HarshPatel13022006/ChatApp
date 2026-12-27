@@ -30,6 +30,7 @@ The application allows users to chat with another user inside a chatbox.
 
 # Live Demo
 Note- The application was hosted with free web services, so [cold starts](https://share.google/RnS4JrfJjyT4eRdFl) and slow APIs to be expected.
+
 Explore live - https://chatapp-coral-chi.vercel.app
 
   ## Demo user account
