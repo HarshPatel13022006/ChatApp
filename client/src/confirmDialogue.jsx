@@ -3,7 +3,7 @@ import "./confirmDialogue.css";
 
 export default function ConfirmDialog({
   title, message, confirmLabel = "Confirm", cancelLabel = "Cancel",
-  danger = false, onConfirm, onCancel
+  danger = false, success = false, onConfirm, onCancel
 }) {
   const dialogRef = useRef(null);
 
@@ -34,7 +34,7 @@ export default function ConfirmDialog({
             {cancelLabel}
           </button>
           <button
-            className={`confirm-btn confirm ${danger ? "danger" : ""}`}
+            className={`confirm-btn confirm ${danger ? "danger" : ""} ${success ? "success" : ""}`}
             onClick={onConfirm}
           >
             {confirmLabel}

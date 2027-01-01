@@ -62,6 +62,10 @@
   background: #6366f1;
 }
 
+.confirm-btn.confirm.success {
+  background: #2e9c80;
+}
+
 .confirm-btn.confirm.danger {
   background: #ef4444;
 }
