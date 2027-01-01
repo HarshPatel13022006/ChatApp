@@ -33,5 +33,5 @@ A web-based messaging application that enables users to discover and connect wit
 Explore live - https://chatapp-coral-chi.vercel.app
 
   ## Demo user account
-  Username: user01
-  Password: user01
+  Username: sophia_wilson
+  Password: Sophia@123
