@@ -39,6 +39,47 @@ router.get("/:userId", async (req, res) => {
   }
 });
 
+// Get the user directory with each user's relationship to the current user.
+router.get("/directory/:userId", async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const [users, contacts, requests] = await Promise.all([
+      User.find({ _id: { $ne: userId } }, "username _id").sort({ username: 1 }),
+      Contact.find({ userId }).select("contactId"),
+      Request.find({
+        status: "pending",
+        $or: [{ senderId: userId }, { receiverId: userId }]
+      }).select("senderId receiverId")
+    ]);
+
+    const contactIds = new Set(contacts.map((contact) => String(contact.contactId)));
+    const requestStatusByUserId = new Map();
+
+    requests.forEach((request) => {
+      const isSender = String(request.senderId) === userId;
+      requestStatusByUserId.set(
+        String(isSender ? request.receiverId : request.senderId),
+        isSender ? "sent" : "received"
+      );
+    });
+
+    res.json(users.map((user) => {
+      const id = String(user._id);
+      let relationship = "none";
+
+      if (contactIds.has(id)) {
+        relationship = "contact";
+      } else if (requestStatusByUserId.has(id)) {
+        relationship = requestStatusByUserId.get(id);
+      }
+
+      return { _id: user._id, username: user.username, relationship };
+    }));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Add a contact
 router.post("/add", async (req, res) => {
   try {

@@ -14,7 +14,7 @@ const server = http.createServer(app);
 
 const allowedOrigins = (
   process.env.CLIENT_URLS ||
-  "http://localhost:3000,https://chatapp-coral-chi.vercel.app"
+  "http://localhost:3000,https://chat-app-delta-rosy.vercel.app"
 )
   .split(",")
   .map(origin => {
