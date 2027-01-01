@@ -30,7 +30,7 @@ A web-based messaging application that enables users to discover and connect wit
   Database: MongoDB Atlas
 
 # Live Demo
-Explore live - https://chatapp-coral-chi.vercel.app
+Explore live - https://chat-app-delta-rosy.vercel.app
 
   ## Demo user account
   Username: sophia_wilson
