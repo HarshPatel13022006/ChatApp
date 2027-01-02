@@ -308,7 +308,7 @@ export default function Sidebar({
       {confirmInvite && (
         <ConfirmDialog
           title="Send chat invite?"
-          message={`Do you want to send a chat invite to ${confirmInvite.username}?`}
+          message={`Do you want to send a chat invite to ${formatDisplayName(confirmInvite.username)}?`}
           confirmLabel="Send Invite"
           onConfirm={() => {
             sendRequest(confirmInvite);
