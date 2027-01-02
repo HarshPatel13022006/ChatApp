@@ -12,11 +12,11 @@ const server = http.createServer(app);
 
 // Allowed frontend origins
 
-const allowedOrigins = (
-  process.env.CLIENT_URLS ||
-  "http://localhost:3000,https://chat-app-delta-rosy.vercel.app"
-)
-  .split(",")
+const allowedOrigins = [...new Set([
+  "http://localhost:3000",
+  "https://chat-app-delta-rosy.vercel.app",
+  ...(process.env.CLIENT_URLS || "").split(",")
+])]
   .map(origin => {
     const trimmedOrigin = origin.trim();
     let end = trimmedOrigin.length;
