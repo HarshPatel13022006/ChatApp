@@ -14,7 +14,7 @@ const server = http.createServer(app);
 
 const allowedOrigins = (
   process.env.CLIENT_URLS ||
-  "http://localhost:3000,https://chatapp-coral-chi.vercel.app"
+  "http://localhost:3000,https://chat-app-delta-rosy.vercel.app"
 )
   .split(",")
   .map(origin => {
@@ -242,7 +242,7 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log("MongoDB connected");
 
-    const PORT = process.env.PORT || 5000;
+    const PORT = process.env.PORT || 5001;
 
     server.listen(PORT, "0.0.0.0", () => {
       console.log(`Server running on port ${PORT}`);

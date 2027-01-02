@@ -3,6 +3,8 @@ import Login from "./login";
 import Register from "./register";
 import Chat from "./chat";
 import Inbox from "./inbox";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function PrivateRoute({ children }) {
   const user = localStorage.getItem("user");
@@ -11,14 +13,24 @@ function PrivateRoute({ children }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/login"    element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/chat"     element={<PrivateRoute><Chat /></PrivateRoute>} />
-        <Route path="/inbox"    element={<PrivateRoute><Inbox /></PrivateRoute>} />
-        <Route path="*"         element={<Navigate to="/login" />} />
-      </Routes>
-    </BrowserRouter>
+    <>
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        theme="colored"
+      />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login"    element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/chat"     element={<PrivateRoute><Chat /></PrivateRoute>} />
+          <Route path="/inbox"    element={<PrivateRoute><Inbox /></PrivateRoute>} />
+          <Route path="*"         element={<Navigate to="/login" />} />
+        </Routes>
+      </BrowserRouter>
+    </>
   );
 }

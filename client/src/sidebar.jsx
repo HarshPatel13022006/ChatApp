@@ -5,6 +5,37 @@ import { socket } from "./socket";
 import ConfirmDialog from "./confirmDialogue";
 import "./sidebar.css";
 
+const AVATAR_COLORS = [
+  "#e45756", "#e58b50", "#d6a94f", "#65a66a", "#45a69d",
+  "#4e91c8", "#6575c7", "#7a68a9", "#a56bb5", "#c66c92"
+];
+
+const getAvatarColor = (name = "") => {
+  const firstWord = name.trim().split(/[_\s]+/)[0] || "";
+  const letter = firstWord.charAt(0).toUpperCase();
+  if (!letter) return AVATAR_COLORS[0];
+
+  const index = letter.charCodeAt(0) - 65;
+  return AVATAR_COLORS[index >= 0 ? index % AVATAR_COLORS.length : 0];
+};
+
+const getInitials = (name = "") => {
+  const words = name.trim().split(/[_\s]+/).filter(Boolean);
+  if (!words.length) return "";
+
+  return words
+    .slice(0, 2)
+    .map((word) => word.charAt(0).toUpperCase())
+    .join("");
+};
+
+const formatDisplayName = (username = "") =>
+  username
+    .split(/[_\s]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(" ");
+
 export default function Sidebar({
   contacts, setContacts, selectedUser, onSelectUser, onlineUsers, me,
   width, onResizeStart, isMobile, isOpen, onClose
@@ -15,12 +46,12 @@ export default function Sidebar({
   const [isSearching, setIsSearching]     = useState(false);
   const [requestError, setRequestError]   = useState("");
   const [sentIds, setSentIds]             = useState([]);
+  const [directoryUsers, setDirectoryUsers] = useState([]);
   const [inboxCount, setInboxCount]       = useState(0);
   const searchTimeout                     = useRef(null);
   const searchRef                         = useRef(null);
   const [confirmInvite, setConfirmInvite] = useState(null);
   const [confirmLogout, setConfirmLogout] = useState(false);
-  const [confirmRemove, setConfirmRemove] = useState(null);
 
   const fetchInboxCount = useCallback(async () => {
     try {
@@ -34,6 +65,17 @@ export default function Sidebar({
     socket.on("new-request", () => fetchInboxCount());
     return () => socket.off("new-request");
   }, [fetchInboxCount]);
+
+  useEffect(() => {
+    if (!me?._id) return;
+
+    api.get(`/api/contacts/directory/${me._id}`)
+      .then((res) => setDirectoryUsers(res.data))
+      .catch((err) => {
+        console.error("Failed to load available users:", err);
+        setDirectoryUsers([]);
+      });
+  }, [me?._id]);
 
   useEffect(() => {
     const handleClick = (e) => {
@@ -78,29 +120,11 @@ export default function Sidebar({
       setSentIds(prev => [...prev, user._id]);
       socket.emit("send-request", { receiverId: user._id });
       setSearchResults(prev => prev.filter(u => u._id !== user._id));
+      setDirectoryUsers(prev => prev.map((u) =>
+        u._id === user._id ? { ...u, relationship: "sent" } : u
+      ));
     } catch (err) {
       setRequestError(err.response?.data?.error || "Failed to send request");
-    }
-  };
-
-  const askRemoveContact = (e, user) => {
-    e.stopPropagation();
-    setConfirmRemove(user);
-  };
-
-  const confirmRemoveContact = async () => {
-    if (!confirmRemove) return;
-    const contactId = confirmRemove._id;
-    try {
-      await api.delete("/api/contacts/remove", {
-        data: { userId: me._id, contactId }
-      });
-      socket.emit("remove-contact", { removedUserId: contactId, byUserId: me._id });
-      setContacts(prev => prev.filter(c => c._id !== contactId));
-      if (selectedUser?._id === contactId) onSelectUser(null);
-    } catch {
-    } finally {
-      setConfirmRemove(null);
     }
   };
 
@@ -122,6 +146,11 @@ export default function Sidebar({
   return (
     <div className={sidebarClass} style={!isMobile ? { width } : undefined}>
 
+      <div className="sidebar-brand">
+        <div className="sidebar-brand-mark"><span /></div>
+        <span>ChatApp</span>
+      </div>
+
       {isMobile && (
         <div className="sidebar-mobile-close-row">
           <button className="sidebar-mobile-close-btn" onClick={onClose}>✕</button>
@@ -131,8 +160,8 @@ export default function Sidebar({
       {/* Profile Header */}
       <div className="sidebar-profile">
         <div>
-          <p className="sidebar-profile-label">Logged in as</p>
-          <p className="sidebar-profile-name">@{me.username}</p>
+          <p className="sidebar-profile-label">LOGGED IN AS</p>
+          <p className="sidebar-profile-name">{formatDisplayName(me.username)}</p>
         </div>
 
         <button
@@ -156,7 +185,7 @@ export default function Sidebar({
             className="sidebar-search-input"
             value={searchQuery}
             onChange={handleSearch}
-            placeholder="Search users to invite..."
+            placeholder="Search people..."
           />
           {searchQuery && (
             <span
@@ -178,10 +207,13 @@ export default function Sidebar({
             )}
             {searchResults.map(u => (
               <div key={u._id} className="sidebar-search-result">
-                <div className="sidebar-search-result-avatar">
-                  {u.username[0].toUpperCase()}
+                <div
+                  className="sidebar-search-result-avatar"
+                  style={{ background: getAvatarColor(u.username) }}
+                >
+                  {getInitials(u.username)}
                 </div>
-                <span className="sidebar-search-result-name">{u.username}</span>
+                <span className="sidebar-search-result-name">{formatDisplayName(u.username)}</span>
 
                 {sentIds.includes(u._id) ? (
                   <span className="sidebar-sent-label">✓ Sent</span>
@@ -198,40 +230,67 @@ export default function Sidebar({
         {requestError && <p className="sidebar-request-error">{requestError}</p>}
       </div>
 
-      <p className="sidebar-chats-label">Chats</p>
+      <div className="sidebar-chats-label">
+        <span>People on ChatApp</span>
+        <span>{directoryUsers.length} people</span>
+      </div>
 
       <div className="sidebar-contact-list">
-        {contacts.length === 0 && (
-          <p className="sidebar-empty-hint">
-            Search for users above and send them an invite to start chatting
-          </p>
-        )}
-
-        {contacts.map(u => (
+        {directoryUsers.map(u => (
           <div
             key={u._id}
-            onClick={() => handleSelectAndClose(u)}
-            className={`sidebar-contact-row ${selectedUser?._id === u._id ? "selected" : ""}`}
+            onClick={() => u.relationship === "contact" && handleSelectAndClose(u)}
+            className={`sidebar-contact-row ${u.relationship !== "contact" ? "available" : ""} ${selectedUser?._id === u._id ? "selected" : ""}`}
           >
-            <div className="sidebar-contact-avatar">
-              {u.username[0].toUpperCase()}
-              <div className={`sidebar-contact-status-dot ${onlineUsers.includes(u._id) ? "online" : "offline"}`} />
+            <div
+              className="sidebar-contact-avatar"
+              style={{ background: getAvatarColor(u.username) }}
+            >
+              {getInitials(u.username)}
+              {u.relationship === "contact" && (
+                <div className={`sidebar-contact-status-dot ${onlineUsers.includes(u._id) ? "online" : "offline"}`} />
+              )}
             </div>
 
             <div className="sidebar-contact-info">
-              <p className="sidebar-contact-name">{u.username}</p>
-              <p className={`sidebar-contact-status-text ${onlineUsers.includes(u._id) ? "online" : "offline"}`}>
-                {onlineUsers.includes(u._id) ? "Online" : "Offline"}
+              <p className="sidebar-contact-name">{formatDisplayName(u.username)}</p>
+              <p className={`sidebar-contact-status-text ${u.relationship === "contact" && onlineUsers.includes(u._id) ? "online" : "offline"}`}>
+                {u.relationship === "contact"
+                  ? (onlineUsers.includes(u._id) ? "Online" : "Offline")
+                  : u.relationship === "sent"
+                    ? "Invite sent"
+                    : u.relationship === "received"
+                      ? "Invite received"
+                      : "Available"}
               </p>
             </div>
 
-            <button
-              className="sidebar-remove-btn"
-              onClick={(e) => askRemoveContact(e, u)}
-              title="Remove contact"
-            >
-              Remove
-            </button>
+            {u.relationship === "contact" ? (
+              <button
+                className="sidebar-remove-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleSelectAndClose(u);
+                }}
+                title="Open chat"
+              >
+                View
+              </button>
+            ) : u.relationship === "none" ? (
+              <button
+                className="sidebar-remove-btn sidebar-directory-invite-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setConfirmInvite(u);
+                }}
+              >
+                Invite
+              </button>
+            ) : (
+              <span className="sidebar-directory-status">
+                {u.relationship === "sent" ? "Sent" : "Received"}
+              </span>
+            )}
           </div>
         ))}
       </div>
@@ -256,18 +315,6 @@ export default function Sidebar({
             setConfirmInvite(null);
           }}
           onCancel={() => setConfirmInvite(null)}
-        />
-      )}
-
-      {/* Confirm: remove contact */}
-      {confirmRemove && (
-        <ConfirmDialog
-          title="Remove contact?"
-          message={`Do you want to remove ${confirmRemove.username}? This will delete your chat history with them.`}
-          confirmLabel="Remove"
-          danger
-          onConfirm={confirmRemoveContact}
-          onCancel={() => setConfirmRemove(null)}
         />
       )}
 

@@ -15,6 +15,13 @@ const MIN_SIDEBAR_WIDTH = 220;
 const MAX_SIDEBAR_WIDTH = 480;
 
 // Convert MongoDB IDs or populated user objects into strings.
+const formatDisplayName = (username = "") =>
+  username
+    .split(/[_\s]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(" ");
+
 const getId = (value) => {
   if (value === null || value === undefined) return "";
 
@@ -759,7 +766,7 @@ export default function Chat() {
                   void sendMessage();
                 }
               }}
-              placeholder={`Message ${selectedUser.username}...`}
+              placeholder={`Message ${formatDisplayName(selectedUser.username)}...`}
             />
 
             <button

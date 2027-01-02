@@ -5,6 +5,13 @@ import { socket } from "./socket";
 import ConfirmDialog from "./confirmDialogue";
 import "./inbox.css";
 
+const formatDisplayName = (username = "") =>
+  username
+    .split(/[_\s]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(" ");
+
 export default function Inbox() {
   const navigate = useNavigate();
   const [me, setMe]             = useState(null);
@@ -87,15 +94,23 @@ export default function Inbox() {
   return (
     <div className="inbox-page">
 
-      {/* Top Bar */}
       <div className="inbox-topbar">
+        <div className="inbox-brand">
+          <div className="inbox-brand-mark"><span /></div>
+          <span>ChatApp</span>
+        </div>
         <button className="inbox-back-btn" onClick={() => navigate("/chat")}>
-          Back to Chat
+          <span aria-hidden="true">←</span>
+          Back to chat
         </button>
-        <h2 className="inbox-title">Request Inbox</h2>
       </div>
 
-      <div className="inbox-content">
+      <main className="inbox-content">
+        <div className="inbox-heading">
+          <p className="inbox-eyebrow">Your network</p>
+          <h1>Request inbox</h1>
+          <p>Manage the people who want to connect with you.</p>
+        </div>
 
         {/* Tabs */}
         <div className="inbox-tabs">
@@ -109,6 +124,11 @@ export default function Inbox() {
               {t === "incoming" && incoming.length > 0 && (
                 <span className={`inbox-tab-badge ${tab === "incoming" ? "active" : ""}`}>
                   {incoming.length}
+                </span>
+              )}
+              {t === "outgoing" && outgoing.length > 0 && (
+                <span className={`inbox-tab-badge ${tab === "outgoing" ? "active" : ""}`}>
+                  {outgoing.length}
                 </span>
               )}
             </button>
@@ -132,7 +152,7 @@ export default function Inbox() {
                   </div>
 
                   <div className="inbox-card-info">
-                    <p className="inbox-card-name">{r.senderId.username}</p>
+                    <p className="inbox-card-name">{formatDisplayName(r.senderId.username)}</p>
                     <p className="inbox-card-meta">
                       Wants to chat · {timeAgo(r.createdAt)}
                     </p>
@@ -170,7 +190,7 @@ export default function Inbox() {
                   </div>
 
                   <div className="inbox-card-info">
-                    <p className="inbox-card-name">{r.receiverId.username}</p>
+                    <p className="inbox-card-name">{formatDisplayName(r.receiverId.username)}</p>
                     <p className="inbox-card-meta">
                       Request pending · {timeAgo(r.createdAt)}
                     </p>
@@ -186,18 +206,19 @@ export default function Inbox() {
             )}
           </>
         )}
-      </div>
+      </main>
 
       {confirmAction && (
         <ConfirmDialog
           title={confirmAction.type === "accept" ? "Accept invite?" : "Decline invite?"}
           message={
             confirmAction.type === "accept"
-              ? `Do you want to accept ${confirmAction.request.senderId.username}'s invite?`
-              : `Do you want to decline ${confirmAction.request.senderId.username}'s invite?`
+              ? `Do you want to accept ${formatDisplayName(confirmAction.request.senderId.username)}'s invite?`
+              : `Do you want to decline ${formatDisplayName(confirmAction.request.senderId.username)}'s invite?`
           }
           confirmLabel={confirmAction.type === "accept" ? "Accept" : "Decline"}
           danger={confirmAction.type === "decline"}
+          success={confirmAction.type === "accept"}
           onConfirm={() => {
             if (confirmAction.type === "accept") accept(confirmAction.request._id);
             else decline(confirmAction.request._id);
