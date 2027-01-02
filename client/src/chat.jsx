@@ -818,7 +818,7 @@ export default function Chat() {
       {headerOptions && selectedUser && (
         <HeaderOptions
           position={headerOptions.position}
-          username={selectedUser.username}
+          username={formatDisplayName(selectedUser.username)}
           onClose={() => setHeaderOptions(null)}
           onClearChat={handleClearChat}
           onRemoveUser={handleRemoveUser}
@@ -828,7 +828,7 @@ export default function Chat() {
       {showRemoveConfirm && selectedUser && (
         <ConfirmDialog
           title="Remove contact?"
-          message={`Do you want to remove ${selectedUser.username}? This will delete your chat history with them.`}
+          message={`Do you want to remove ${formatDisplayName(selectedUser.username)}? This will delete your chat history with them.`}
           confirmLabel="Remove"
           danger
           onConfirm={confirmRemoveUser}
